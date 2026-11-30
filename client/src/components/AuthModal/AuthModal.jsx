@@ -1,5 +1,5 @@
 import React from 'react';
-import { useAuth } from './context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import './AuthModal.css';
 
 const API_URL = 'http://localhost:8081/api/auth';

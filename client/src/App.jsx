@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import LandingPage from './LandingPage';
-import AuthModal from './AuthModal';
-import Dashboard from './Dashboard';
+import LandingPage from './pages/Landing/LandingPage';
+import AuthModal from './components/AuthModal/AuthModal';
+import Dashboard from './pages/Dashboard/Dashboard';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 function AppContent() {
