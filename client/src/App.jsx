@@ -1,85 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import LandingPage from './pages/Landing/LandingPage';
-import AuthModal from './components/AuthModal/AuthModal';
-import Dashboard from './pages/Dashboard/Dashboard';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import LandingPage from '@/pages/Landing/LandingPage';
+import Dashboard from '@/pages/Dashboard/Dashboard';
+import AuthModal from '@/components/AuthModal/AuthModal';
 
-function AppContent() {
+function ProtectedRoute({ children }) {
+  const { isAuthenticated } = useAuth();
+  return isAuthenticated ? children : <Navigate to="/" replace />;
+}
+
+function AppRoutes() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [currentHash, setCurrentHash] = useState(window.location.hash);
-  const auth = useAuth();
-
-  useEffect(() => {
-    const handleOpenAuth = () => {
-      setIsAuthModalOpen(true);
-    };
-
-    const handleHashChange = () => {
-      setCurrentHash(window.location.hash);
-    };
-
-    window.addEventListener('openAuth', handleOpenAuth);
-    window.addEventListener('hashchange', handleHashChange);
-    
-    return () => {
-      window.removeEventListener('openAuth', handleOpenAuth);
-      window.removeEventListener('hashchange', handleHashChange);
-    };
-  }, []);
-
-  if (auth.isAuthenticated) {
-    if (currentHash === '#/dashboard') {
-      return (
-        <div className="App">
-          <Dashboard />
-          <AuthModal 
-            isOpen={isAuthModalOpen}
-            onClose={() => setIsAuthModalOpen(false)}
-          />
-        </div>
-      );
-    }
-
-    return (
-      <div className="App">
-        <h1 className="app-welcome">Добро пожаловать, {auth.user?.username}!</h1>
-        <LandingPage onAuthClose={() => setIsAuthModalOpen(false)} />
-        <div className="auth-section">
-          <button 
-            className="logout-btn" 
-            onClick={() => {
-              auth.logout();
-              window.location.hash = '/';
-            }}
-          >
-            Выйти
-          </button>
-        </div>
-        <AuthModal 
-          isOpen={isAuthModalOpen}
-          onClose={() => setIsAuthModalOpen(false)}
-        />
-      </div>
-    );
-  }
 
   return (
     <div className="App">
-      <LandingPage onAuthClose={() => setIsAuthModalOpen(false)} />
+      <Routes>
+        <Route 
+          path="/" 
+          element={<LandingPage onOpenAuth={() => setIsAuthModalOpen(true)} />} 
+        />
+        <Route 
+          path="/dashboard" 
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+
       <AuthModal 
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
+        isOpen={isAuthModalOpen} 
+        onClose={() => setIsAuthModalOpen(false)} 
       />
     </div>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
     </AuthProvider>
   );
 }
-
-export default App;

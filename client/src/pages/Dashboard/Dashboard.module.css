@@ -1,0 +1,157 @@
+.container {
+  padding: 20px;
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+  flex-grow: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+}
+
+.userControls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 25px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid var(--primary-color);
+}
+
+.cardGreen {
+  border-left-color: #00c853;
+}
+
+.cardOrange {
+  border-left-color: #ff9800;
+}
+
+.cardPurple {
+  border-left-color: #9c27b0;
+}
+
+.cardTitle {
+  margin: 0 0 15px;
+  color: var(--text-main);
+  font-size: 1.25rem;
+}
+
+.cardText {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.statItem {
+  text-align: center;
+}
+
+.statNumber {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.statNumberGreen {
+  color: #00c853;
+}
+
+.statNumberOrange {
+  color: #ff9800;
+}
+
+.statLabel {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.actionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actionBtn {
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition: opacity 0.2s ease;
+}
+
+.actionBtn:hover {
+  opacity: 0.85;
+}
+
+.actionBlue {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.actionGreen {
+  background-color: #e8f5e9;
+  color: #00c853;
+}
+
+.actionOrange {
+  background-color: #fff3e0;
+  color: #ff9800;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.footer {
+  margin-top: 30px;
+  padding: 20px;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}

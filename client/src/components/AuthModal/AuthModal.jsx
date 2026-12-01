@@ -1,23 +1,26 @@
-import React from 'react';
-import { useAuth } from '../../context/AuthContext';
-import './AuthModal.css';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/context/AuthContext';
+import styles from './AuthModal.module.css';
 
 const API_URL = 'http://localhost:8081/api/auth';
 
 const AuthModal = ({ isOpen, onClose }) => {
   const { login } = useAuth();
-  const [isRegisterMode, setIsRegisterMode] = React.useState(false);
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [error, setError] = React.useState('');
-  const [success, setSuccess] = React.useState('');
+  const navigate = useNavigate();
 
-  React.useEffect(() => {
+  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  useEffect(() => {
     setError('');
     setSuccess('');
     setIsRegisterMode(false);
   }, [isOpen]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen && onClose) {
         onClose();
@@ -110,13 +113,12 @@ const AuthModal = ({ isOpen, onClose }) => {
         const token = resData.token;
 
         if (token) {
-          // Обновляем состояние в AuthContext (сохранит токен и декодирует user)
           login(token);
           setSuccess('Успешный вход! Перенаправление...');
 
           setTimeout(() => {
             if (onClose) onClose();
-            window.location.hash = '/dashboard';
+            navigate('/dashboard');
           }, 600);
         } else {
           throw new Error('Сервер не вернул токен авторизации');
@@ -131,81 +133,81 @@ const AuthModal = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="auth-modal-overlay" onClick={onClose}>
-      <div className="auth-modal" onClick={(e) => e.stopPropagation()}>
-        <button 
-          className="auth-modal-close" 
-          onClick={onClose} 
+    <div className={styles.overlay} onClick={onClose}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <button
+          className={styles.closeBtn}
+          onClick={onClose}
           aria-label="Закрыть"
         >
           &times;
         </button>
 
-        <div className="auth-form-container">
-          <h2 className="auth-title">
+        <div>
+          <h2 className={styles.title}>
             {isRegisterMode ? 'Регистрация' : 'Вход в аккаунт'}
           </h2>
-          
-          {success && <p className="auth-success" role="alert">{success}</p>}
-          {error && <p className="auth-error" role="alert">{error}</p>}
 
-          <form onSubmit={handleSubmit} className="auth-form">
+          {success && <p className={styles.success} role="alert">{success}</p>}
+          {error && <p className={styles.error} role="alert">{error}</p>}
+
+          <form onSubmit={handleSubmit} className={styles.form}>
             {isRegisterMode && (
-              <div className="form-group">
-                <label htmlFor="fullName" className="form-label">Имя и фамилия</label>
-                <input 
-                  type="text" 
-                  id="fullName" 
-                  name="fullName" 
-                  className="form-input" 
-                  placeholder="Иван Иванов" 
-                  required 
+              <div className={styles.formGroup}>
+                <label htmlFor="fullName" className={styles.label}>Имя и фамилия</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  className={styles.input}
+                  placeholder="Иван Иванов"
+                  required
                 />
               </div>
             )}
 
-            <div className="form-group">
-              <label htmlFor="email-auth" className="form-label">Email</label>
-              <input 
-                type="email" 
-                id="email-auth" 
-                name="email" 
-                className="form-input" 
-                placeholder="example@mail.com" 
-                required 
+            <div className={styles.formGroup}>
+              <label htmlFor="email-auth" className={styles.label}>Email</label>
+              <input
+                type="email"
+                id="email-auth"
+                name="email"
+                className={styles.input}
+                placeholder="example@mail.com"
+                required
               />
             </div>
 
-            <div className="form-group">
-              <label htmlFor="password-auth" className="form-label">Пароль</label>
-              <input 
-                type="password" 
-                id="password-auth" 
-                name="password" 
-                className="form-input" 
-                placeholder={isRegisterMode ? "Минимум 8 символов" : "Введите пароль"} 
+            <div className={styles.formGroup}>
+              <label htmlFor="password-auth" className={styles.label}>Пароль</label>
+              <input
+                type="password"
+                id="password-auth"
+                name="password"
+                className={styles.input}
+                placeholder={isRegisterMode ? 'Минимум 8 символов' : 'Введите пароль'}
                 minLength={isRegisterMode ? 8 : undefined}
-                required 
+                required
               />
             </div>
 
-            <button type="submit" className="auth-submit-btn" disabled={isLoading}>
+            <button type="submit" className={styles.submitBtn} disabled={isLoading}>
               {isLoading ? 'Загрузка...' : (isRegisterMode ? 'Зарегистрироваться' : 'Войти')}
             </button>
           </form>
 
-          <div className="auth-toggle">
+          <div className={styles.toggle}>
             {isRegisterMode ? (
               <span>
                 Уже есть аккаунт?{' '}
-                <button type="button" className="toggle-btn" onClick={() => setIsRegisterMode(false)}>
+                <button type="button" className={styles.toggleBtn} onClick={() => setIsRegisterMode(false)}>
                   Войти
                 </button>
               </span>
             ) : (
               <span>
                 Нет аккаунта?{' '}
-                <button type="button" className="toggle-btn" onClick={() => setIsRegisterMode(true)}>
+                <button type="button" className={styles.toggleBtn} onClick={() => setIsRegisterMode(true)}>
                   Зарегистрироваться
                 </button>
               </span>

@@ -1,0 +1,29 @@
+:root {
+  /* Фирменные акценты (SoundCloud стиль) */
+  --primary-color: #ff5500;
+  --primary-hover: #e64a00;
+  --primary-gradient: linear-gradient(135deg, #ff5500 0%, #ff7700 100%);
+
+  /* Фоны и поверхности */
+  --bg-main: #f7f7f7;
+  --bg-surface: #ffffff;
+  --bg-dark: #111111;
+
+  /* Текст */
+  --text-main: #111111;
+  --text-muted: #666666;
+  --text-light: #ffffff;
+
+  /* Границы и статусы */
+  --border-light: #e5e5e5;
+  --color-success: #2e7d32;
+  --color-error: #d32f2f;
+  --color-danger: #e53935;
+  --color-danger-hover: #c62828;
+
+  /* Размеры и скругления */
+  --content-max-width: 1200px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
