@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { authApi } from '@/api/auth';
 import styles from './AuthModal.module.css';
-
-const API_URL = 'http://localhost:8081/api/auth';
 
 const AuthModal = ({ isOpen, onClose }) => {
   const { login } = useAuth();
@@ -49,68 +48,12 @@ const AuthModal = ({ isOpen, onClose }) => {
 
     try {
       if (isRegisterMode) {
-        const response = await fetch(`${API_URL}/register`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: data.fullName,
-            email: data.email,
-            password: data.password
-          })
-        });
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          let errorMessage = 'Ошибка регистрации';
-
-          if (errorText) {
-            try {
-              const errData = JSON.parse(errorText);
-              if (typeof errData === 'string') {
-                errorMessage = errData;
-              } else if (errData.message) {
-                errorMessage = errData.message;
-              } else if (errData.errors) {
-                errorMessage = Object.values(errData.errors).flat().join(', ');
-              } else if (errData.title) {
-                errorMessage = errData.title;
-              }
-            } catch {
-              errorMessage = errorText;
-            }
-          }
-          throw new Error(errorMessage);
-        }
-
+        await authApi.register(data.fullName, data.email, data.password);
         setSuccess('Регистрация успешна! Теперь войдите.');
         setTimeout(() => setIsRegisterMode(false), 3000);
       } else {
-        const response = await fetch(`${API_URL}/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: data.email,
-            password: data.password
-          })
-        });
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          let errorMessage = 'Неверный email или пароль';
-
-          if (errorText) {
-            try {
-              const errData = JSON.parse(errorText);
-              errorMessage = errData.message || errorMessage;
-            } catch {
-              errorMessage = errorText;
-            }
-          }
-          throw new Error(errorMessage);
-        }
-
-        const resData = await response.json();
-        const token = resData.token;
+        const resData = await authApi.login(data.email, data.password);
+        const token = resData?.token;
 
         if (token) {
           login(token);
@@ -125,8 +68,7 @@ const AuthModal = ({ isOpen, onClose }) => {
         }
       }
     } catch (err) {
-      setError(err.message || 'Ошибка при обработке данных');
-      console.error('Auth error:', err);
+      setError(err.message);
     } finally {
       setIsLoading(false);
     }
@@ -154,7 +96,7 @@ const AuthModal = ({ isOpen, onClose }) => {
           <form onSubmit={handleSubmit} className={styles.form}>
             {isRegisterMode && (
               <div className={styles.formGroup}>
-                <label htmlFor="fullName" className={styles.label}>Имя и фамилия</label>
+                <label htmlFor="fullName" className="form-label">Имя и фамилия</label>
                 <input
                   type="text"
                   id="fullName"

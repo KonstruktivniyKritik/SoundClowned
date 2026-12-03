@@ -1,67 +1,63 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useContext } from 'react';
 
 const AuthContext = createContext(null);
 
 export const useAuth = () => {
-    const context = useContext(AuthContext);
-    if (!context) {
-        throw new Error('useAuth must be used within an AuthProvider');
-    }
-    return context;
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
 };
 
+function parseUserFromToken(token) {
+  if (!token) return null;
+
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+
+    if (payload.exp && payload.exp * 1000 < Date.now()) {
+      localStorage.removeItem('token');
+      return null;
+    }
+
+    return {
+      username: payload.sub || payload.email,
+      email: payload.email,
+      id: payload.id || payload.nameid || null,
+      role: payload.role || 'User',
+    };
+  } catch (e) {
+    console.error('Ошибка при декодировании токена:', e);
+    localStorage.removeItem('token');
+    return null;
+  }
+}
+
 export const AuthProvider = ({ children }) => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const savedToken = localStorage.getItem('token');
+    return parseUserFromToken(savedToken);
+  });
 
-    // Проверяем токен при загрузке
-    useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (token) {
-            setIsAuthenticated(true);
-            try {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                setUser({
-                    username: payload.sub || payload.email,
-                    email: payload.email
-                });
-            } catch (e) {
-                console.error('Ошибка при декодировании токена:', e);
-                localStorage.removeItem('token');
-                setIsAuthenticated(false);
-            }
-        }
-    }, []);
+  const isAuthenticated = Boolean(user);
 
-    const login = (token) => {
-        localStorage.setItem('token', token);
-        setIsAuthenticated(true);
-        
-        // Декодируем токен для получения данных пользователя
-        try {
-            const payload = JSON.parse(atob(token.split('.')[1]));
-            setUser({
-                username: payload.sub || payload.email,
-                email: payload.email,
-                id: payload.id || null,
-                role: payload.role || 'User'
-            });
-        } catch (e) {
-            console.error('Ошибка при декодировании токена:', e);
-            localStorage.removeItem('token');
-            setIsAuthenticated(false);
-        }
-    };
+  const login = (token) => {
+    const parsedUser = parseUserFromToken(token);
+    if (parsedUser) {
+      localStorage.setItem('token', token);
+      setUser(parsedUser);
+    }
+  };
 
-    const logout = () => {
-        localStorage.removeItem('token');
-        setIsAuthenticated(false);
-        setUser(null);
-    };
+  const logout = () => {
+    localStorage.removeItem('token');
+    setUser(null);
+  };
 
-    return (
-        <AuthContext.Provider value={{ isAuthenticated, user, login, logout }}>
-            {children}
-        </AuthContext.Provider>
-    );
+  return (
+    <AuthContext.Provider value={{ isAuthenticated, user, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
