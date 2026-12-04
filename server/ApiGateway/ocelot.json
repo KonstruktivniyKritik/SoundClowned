@@ -12,10 +12,7 @@
       "UpstreamPathTemplate": "/api/auth/{everything}", 
       "UpstreamHttpMethod": [ "POST", "GET", "PUT" ],
       "Priority": 1,
-      "Key": "IdentityRoutes",
-      "AuthenticationOptions": {
-        "AllowIsAuthenticated": false
-      }
+      "Key": "IdentityRoutes"
     }
   ],
   "GlobalConfiguration": {
