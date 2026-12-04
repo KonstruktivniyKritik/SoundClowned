@@ -71,13 +71,13 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// 🚀 ВАЖНО: АУТЕНТИФИКАЦИЯ ДОЛЖНА БЫТЬ ПЕРЕД OCELOT
-app.UseAuthentication();
-
-// Использование CORS
+// 1. Сначала CORS
 app.UseCors("CorsPolicy");
 
-// Использование Ocelot Middleware
+// 2. Затем проверка токена
+app.UseAuthentication();
+
+// 3. В конце маршрутизация Ocelot
 await app.UseOcelot();
 
 app.Run();
