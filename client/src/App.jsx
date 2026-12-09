@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { PlayerProvider } from '@/context/PlayerContext';
 import LandingPage from '@/pages/Landing/LandingPage';
 import Dashboard from '@/pages/Dashboard/Dashboard';
 import AuthModal from '@/components/AuthModal/AuthModal';
+import AudioPlayer from '@/components/AudioPlayer/AudioPlayer';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -16,25 +18,27 @@ function AppRoutes() {
   return (
     <div className="App">
       <Routes>
-        <Route 
-          path="/" 
-          element={<LandingPage onOpenAuth={() => setIsAuthModalOpen(true)} />} 
+        <Route
+          path="/"
+          element={<LandingPage onOpenAuth={() => setIsAuthModalOpen(true)} />}
         />
-        <Route 
-          path="/dashboard" 
+        <Route
+          path="/dashboard"
           element={
             <ProtectedRoute>
               <Dashboard />
             </ProtectedRoute>
-          } 
+          }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <AuthModal 
-        isOpen={isAuthModalOpen} 
-        onClose={() => setIsAuthModalOpen(false)} 
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
       />
+
+      <AudioPlayer />
     </div>
   );
 }
@@ -42,9 +46,11 @@ function AppRoutes() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <PlayerProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </PlayerProvider>
     </AuthProvider>
   );
 }

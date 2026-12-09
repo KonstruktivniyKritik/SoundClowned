@@ -155,3 +155,78 @@
   border-radius: var(--radius-md);
   color: var(--text-muted);
 }
+
+.tracksSection {
+  margin-top: 30px;
+  padding: 25px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tracksList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trackCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: var(--bg-main);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.trackCard:hover {
+  border-color: var(--primary-color);
+}
+
+.trackCardActive {
+  border-color: var(--primary-color);
+  background-color: #fff5f0;
+}
+
+.trackLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trackPlayBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.trackPlayBtn:hover {
+  background-color: var(--primary-hover);
+}
+
+.trackTitle {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.trackArtist {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.playingBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-color);
+}

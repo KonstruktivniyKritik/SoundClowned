@@ -1,10 +1,21 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { usePlayer } from '@/context/PlayerContext';
 import styles from './Dashboard.module.css';
+
+const DEMO_TRACKS = [
+  {
+    id: '1',
+    title: 'Demo',
+    artist: 'us',
+    audioUrl: 'raw.mp3',
+  }
+];
 
 function Dashboard() {
   const { user, logout } = useAuth();
+  const { playTrack, currentTrack, isPlaying } = usePlayer();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -28,7 +39,6 @@ function Dashboard() {
       </header>
 
       <main className={styles.grid}>
-        {/* Welcome Card */}
         <div className={styles.card}>
           <h2 className={styles.cardTitle}>👋 Добро пожаловать!</h2>
           <p className={styles.cardText}>
@@ -36,12 +46,11 @@ function Dashboard() {
           </p>
         </div>
 
-        {/* Stats Card */}
         <div className={`${styles.card} ${styles.cardGreen}`}>
           <h2 className={styles.cardTitle}>📊 Статистика</h2>
           <div className={styles.statsRow}>
             <div className={styles.statItem}>
-              <div className={styles.statNumber}>0</div>
+              <div className={styles.statNumber}>{DEMO_TRACKS.length}</div>
               <div className={styles.statLabel}>Треки</div>
             </div>
             <div className={styles.statItem}>
@@ -54,33 +63,39 @@ function Dashboard() {
             </div>
           </div>
         </div>
-
-        {/* Quick Actions Card */}
-        <div className={`${styles.card} ${styles.cardOrange}`}>
-          <h2 className={styles.cardTitle}>⚡ Быстрые действия</h2>
-          <div className={styles.actionsList}>
-            <button className={`${styles.actionBtn} ${styles.actionBlue}`}>
-              🎵 Добавить трек в плейлист
-            </button>
-            <button className={`${styles.actionBtn} ${styles.actionGreen}`}>
-              📁 Создать новый плейлист
-            </button>
-            <button className={`${styles.actionBtn} ${styles.actionOrange}`}>
-              🎧 Настроить аудиоустройства
-            </button>
-          </div>
-        </div>
-
-        {/* Info Card */}
-        <div className={`${styles.card} ${styles.cardPurple}`}>
-          <h2 className={styles.cardTitle}>ℹ️ Информация</h2>
-          <div className={styles.infoList}>
-            <p><strong>Email:</strong> {user?.email || user?.username}</p>
-            <p><strong>ID пользователя:</strong> {user?.id || 'N/A'}</p>
-            <p><strong>Роль:</strong> {user?.role || 'User'}</p>
-          </div>
-        </div>
       </main>
+
+      {/* Секция с треками для теста плеера */}
+      <section className={styles.tracksSection}>
+        <h2 className={styles.cardTitle}>🎧 Мои треки (Демо)</h2>
+        <div className={styles.tracksList}>
+          {DEMO_TRACKS.map((track) => {
+            const isCurrent = currentTrack?.id === track.id;
+            const isTrackPlaying = isCurrent && isPlaying;
+
+            return (
+              <div
+                key={track.id}
+                className={`${styles.trackCard} ${isCurrent ? styles.trackCardActive : ''}`}
+              >
+                <div className={styles.trackLeft}>
+                  <button
+                    className={styles.trackPlayBtn}
+                    onClick={() => playTrack(track, DEMO_TRACKS)}
+                  >
+                    {isTrackPlaying ? '❚❚' : '▶'}
+                  </button>
+                  <div>
+                    <div className={styles.trackTitle}>{track.title}</div>
+                    <div className={styles.trackArtist}>{track.artist}</div>
+                  </div>
+                </div>
+                {isTrackPlaying && <span className={styles.playingBadge}>Играет сейчас</span>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <footer className={styles.footer}>
         <p>© {new Date().getFullYear()} SoundClowned. Все права защищены.</p>
