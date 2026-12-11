@@ -122,6 +122,24 @@ services:
     environment:
       VITE_API_URL: http://localhost:8082
       
+   # ---------------------------------------------
+  # 8. MinIO S3 Storage (Audio & Covers)
+  # ---------------------------------------------
+  minio:
+    image: chainguard/minio:latest
+    container_name: soundclowned_minio
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: soundclowned_admin
+      MINIO_ROOT_PASSWORD: minio_strong_password
+    command: server /data --console-address ":9001"
+
 volumes:
   mongodb_data:
   postgres_data: # Добавлен новый том для Postgres
+  minio_data:
