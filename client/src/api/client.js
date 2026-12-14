@@ -2,9 +2,11 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8082';
 
 export async function apiRequest(endpoint, options = {}) {
   const token = localStorage.getItem('token');
+  const isFormData = options.body instanceof FormData;
 
   const headers = {
-    'Content-Type': 'application/json',
+    // Если отправляем файл (FormData), не ставим application/json — браузер сам задаст multipart/form-data
+    ...(!isFormData && { 'Content-Type': 'application/json' }),
     ...options.headers,
   };
 

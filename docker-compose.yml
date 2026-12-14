@@ -139,6 +139,32 @@ services:
       MINIO_ROOT_PASSWORD: minio_strong_password
     command: server /data --console-address ":9001"
 
+  # ---------------------------------------------
+  # 9. Tracks Service (MongoDB + MinIO + Autofac)
+  # ---------------------------------------------
+  tracks:
+    build:
+      context: ./server/TracksService
+      dockerfile: Dockerfile
+    container_name: soundclowned_tracks
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - minio
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      MongoDb__ConnectionString: "mongodb://mongodb:27017"
+      MongoDb__DatabaseName: "soundclowned_music"
+      Minio__Endpoint: "minio:9000"
+      Minio__AccessKey: "soundclowned_admin"
+      Minio__SecretKey: "minio_strong_password"
+      Minio__BucketName: "tracks"
+      Minio__PublicUrl: "http://localhost:9000"
+      JwtSettings__Secret: "ThisIsAVeryStrongAndLongSecretKeyForJWTAuthToken"
+      JwtSettings__Issuer: "SoundclownedIdentity"
+      JwtSettings__Audience: "SoundclownedApi"
+
+
 volumes:
   mongodb_data:
   postgres_data: # Добавлен новый том для Postgres
