@@ -13,6 +13,20 @@
       "UpstreamHttpMethod": [ "POST", "GET", "PUT" ],
       "Priority": 1,
       "Key": "IdentityRoutes"
+    },
+    {
+      "DownstreamPathTemplate": "/api/tracks/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "tracks",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/tracks/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "Priority": 1,
+      "Key": "TracksRoutes"
     }
   ],
   "GlobalConfiguration": {
