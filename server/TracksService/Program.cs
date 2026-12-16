@@ -104,4 +104,31 @@ tracksGroup.MapPost("/upload", async (
 .RequireAuthorization()
 .DisableAntiforgery(); // Обязательно для загрузки файлов в Minimal API
 
+// 4. Удалить трек (только владелец трека)
+tracksGroup.MapDelete("/{id}", async (
+    string id,
+    ClaimsPrincipal user,
+    MinioStorageService storage,
+    TrackRepository repo) =>
+{
+    var userId = user.FindFirst("id")?.Value;
+    if (string.IsNullOrEmpty(userId))
+        return Results.Unauthorized();
+
+    var track = await repo.GetByIdAsync(id);
+    if (track == null)
+        return Results.NotFound(new { message = "Трек не найден." });
+
+    // Защита от удаления чужих треков (IDOR)
+    if (track.OwnerId != userId)
+        return Results.Forbid();
+
+    // Удаляем файл из S3 (MinIO) и запись из MongoDB
+    await storage.DeleteAudioAsync(track.AudioUrl);
+    await repo.DeleteAsync(id);
+
+    return Results.NoContent();
+}).RequireAuthorization();
+
+
 app.Run();

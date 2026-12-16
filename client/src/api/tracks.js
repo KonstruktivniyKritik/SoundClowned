@@ -1,17 +1,14 @@
 import { apiRequest } from './client';
 
 export const tracksApi = {
-  // Получить все треки на платформе
   getAll() {
     return apiRequest('/api/tracks');
   },
 
-  // Получить треки текущего пользователя (из MongoDB по userId)
   getMyTracks() {
     return apiRequest('/api/tracks/my');
   },
 
-  // Загрузить MP3-файл в MinIO и сохранить запись в MongoDB
   uploadTrack(title, file) {
     const formData = new FormData();
     formData.append('title', title);
@@ -20,6 +17,12 @@ export const tracksApi = {
     return apiRequest('/api/tracks/upload', {
       method: 'POST',
       body: formData,
+    });
+  },
+
+  deleteTrack(id) {
+    return apiRequest(`/api/tracks/${id}`, {
+      method: 'DELETE',
     });
   },
 };

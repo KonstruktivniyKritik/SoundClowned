@@ -75,4 +75,20 @@ public class MinioStorageService
 
         return $"{_publicBaseUrl}/{_bucketName}/{objectName}";
     }
+
+    public async Task DeleteAudioAsync(string audioUrl)
+    {
+        if (string.IsNullOrWhiteSpace(audioUrl)) return;
+
+        // Из ссылки вида "http://localhost:9000/tracks/guid.mp3" достаём имя файла "guid.mp3"
+        var uri = new Uri(audioUrl);
+        var objectName = Path.GetFileName(uri.LocalPath);
+
+        if (string.IsNullOrEmpty(objectName)) return;
+
+        await _minioClient.RemoveObjectAsync(
+            new RemoveObjectArgs()
+                .WithBucket(_bucketName)
+                .WithObject(objectName));
+    }
 }

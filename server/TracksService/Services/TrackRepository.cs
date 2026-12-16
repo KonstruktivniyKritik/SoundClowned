@@ -37,4 +37,17 @@ public class TrackRepository
     {
         await _tracks.InsertOneAsync(track);
     }
+
+        public async Task<TrackDocument?> GetByIdAsync(string id)
+    {
+        return await _tracks
+            .Find(t => t.Id == id)
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task DeleteAsync(string id)
+    {
+        await _tracks.DeleteOneAsync(t => t.Id == id);
+    }
+
 }

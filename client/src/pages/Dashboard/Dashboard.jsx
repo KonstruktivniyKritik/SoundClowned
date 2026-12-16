@@ -7,7 +7,7 @@ import styles from './Dashboard.module.css';
 
 function Dashboard() {
   const { user, logout } = useAuth();
-  const { playTrack, currentTrack, isPlaying } = usePlayer();
+  const { playTrack, currentTrack, isPlaying, stopPlayer } = usePlayer();
   const navigate = useNavigate();
 
   const [tracks, setTracks] = useState([]);
@@ -57,12 +57,30 @@ function Dashboard() {
     }
   };
 
+  const handleDelete = async (trackId) => {
+    if (!window.confirm('Удалить этот трек?')) return;
+
+    try {
+      await tracksApi.deleteTrack(trackId);
+
+      // Если удалённый трек играл в плеере прямо сейчас — останавливаем его
+      if (currentTrack?.id === trackId) {
+        stopPlayer();
+      }
+
+      // Убираем трек из списка на экране без перезагрузки страницы
+      setTracks((prev) => prev.filter((t) => t.id !== trackId));
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
   const handleLogout = () => {
     logout();
     navigate('/');
   };
 
-  return (
+    return (
     <div className={styles.container}>
       <header className={styles.header}>
         <div>
@@ -157,7 +175,18 @@ function Dashboard() {
                       <div className={styles.trackArtist}>{track.artist}</div>
                     </div>
                   </div>
-                  {isTrackPlaying && <span className={styles.playingBadge}>Играет сейчас</span>}
+
+                  {/* Вот здесь кнопка удаления рендерится для каждого конкретного трека */}
+                  <div className={styles.trackRight}>
+                    {isTrackPlaying && <span className={styles.playingBadge}>Играет сейчас</span>}
+                    <button
+                      className={styles.deleteBtn}
+                      onClick={() => handleDelete(track.id)}
+                      title="Удалить трек"
+                    >
+                      🗑 Удалить
+                    </button>
+                  </div>
                 </div>
               );
             })}
