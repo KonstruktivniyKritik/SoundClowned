@@ -6,8 +6,6 @@ services:
     image: postgres:16-alpine
     container_name: soundclowned_postgres
     restart: unless-stopped
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
@@ -27,8 +25,6 @@ services:
     image: mongo:latest
     container_name: soundclowned_mongo
     restart: unless-stopped
-    ports:
-      - "27017:27017"
     volumes:
       - mongodb_data:/data/db
 
@@ -42,8 +38,6 @@ services:
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
-    ports:
-      - "2181:2181"
 
   # ---------------------------------------------
   # 4. Kafka Broker
@@ -54,8 +48,6 @@ services:
     restart: always
     depends_on:
       - zookeeper
-    ports:
-      - "29092:29092" # EXTERNAL порт для локальных инструментов
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -95,11 +87,9 @@ services:
       dockerfile: Dockerfile
     container_name: soundclowned_api_gateway
     restart: unless-stopped
-    ports:
-      - "8082:8080" 
     depends_on:
-      identity:
-        condition: service_started
+      - identity
+      - tracks
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       JwtSettings__Secret: "ThisIsAVeryStrongAndLongSecretKeyForJWTAuthToken"
@@ -114,13 +104,11 @@ services:
       context: ./client
       dockerfile: Dockerfile
     container_name: soundclowned_client
-    ports:
-      - "3000:3000"
     volumes:
       - ./client:/app
       - /app/node_modules
     environment:
-      VITE_API_URL: http://localhost:8082
+      VITE_API_URL: http://localhost
       
    # ---------------------------------------------
   # 8. MinIO S3 Storage (Audio & Covers)
@@ -130,7 +118,6 @@ services:
     container_name: soundclowned_minio
     restart: unless-stopped
     ports:
-      - "9000:9000"
       - "9001:9001"
     volumes:
       - minio_data:/data
@@ -159,10 +146,26 @@ services:
       Minio__AccessKey: "soundclowned_admin"
       Minio__SecretKey: "minio_strong_password"
       Minio__BucketName: "tracks"
-      Minio__PublicUrl: "http://localhost:9000"
+      Minio__PublicUrl: "http://localhost"
       JwtSettings__Secret: "ThisIsAVeryStrongAndLongSecretKeyForJWTAuthToken"
       JwtSettings__Issuer: "SoundclownedIdentity"
       JwtSettings__Audience: "SoundclownedApi"
+
+  # ---------------------------------------------
+  # 10. Nginx Reverse Proxy (Единая точка входа)
+  # ---------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: soundclowned_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - client
+      - gateway
+      - minio
 
 
 volumes:
