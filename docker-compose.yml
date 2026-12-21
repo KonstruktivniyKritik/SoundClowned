@@ -167,6 +167,32 @@ services:
       - gateway
       - minio
 
+  # ---------------------------------------------
+  # 11. Сервис профилей музыкантов
+  # ---------------------------------------------
+  profiles:
+    build:
+      context: ./server/ProfileService
+      dockerfile: Dockerfile
+    container_name: soundclowned_profiles
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - minio
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      MongoDb__ConnectionString: "mongodb://mongodb:27017"
+      MongoDb__DatabaseName: "soundclowned_profiles"
+      Minio__Endpoint: "minio:9000"
+      Minio__AccessKey: "soundclowned_admin"
+      Minio__SecretKey: "minio_strong_password"
+      Minio__BucketName: "avatars"
+      Minio__PublicUrl: "http://localhost"
+      JwtSettings__Secret: "ThisIsAVeryStrongAndLongSecretKeyForJWTAuthToken"
+      JwtSettings__Issuer: "SoundclownedIdentity"
+      JwtSettings__Audience: "SoundclownedApi"
+
+
 
 volumes:
   mongodb_data:

@@ -41,6 +41,20 @@
       "UpstreamHttpMethod": [ "GET" ],
       "Priority": 2,
       "Key": "TracksRootRoute"
+    },
+    {
+      "DownstreamPathTemplate": "/api/profiles/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "profiles",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/profiles/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "Priority": 1,
+      "Key": "ProfileRoutes"
     }
   ]
 }

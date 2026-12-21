@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="ApiGateway/ApiGateway.csproj" />
   <Project Path="Identity Provider/Identity Provider.csproj" />
+  <Project Path="ProfileService/ProfileService.csproj" />
   <Project Path="TracksService/TracksService.csproj" />
 </Solution>
