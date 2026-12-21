@@ -1,0 +1,98 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border-bottom: 1px solid #2a2a2a;
+  height: 56px;
+}
+
+.inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-color);
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  color: #cccccc;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  color: var(--text-light);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.linkActive {
+  color: var(--text-light);
+  background-color: var(--primary-color);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userBadge {
+  font-size: 14px;
+  color: #dddddd;
+}
+
+.loginBtn {
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.loginBtn:hover {
+  background-color: var(--primary-hover);
+}
+
+.logoutBtn {
+  padding: 7px 14px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  transition: background-color 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background-color: var(--color-danger);
+}
+

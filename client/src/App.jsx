@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { PlayerProvider } from '@/context/PlayerContext';
+import Navbar from '@/components/Navbar/Navbar';
 import LandingPage from '@/pages/Landing/LandingPage';
+import FeedPage from '@/pages/Feed/FeedPage';
 import Dashboard from '@/pages/Dashboard/Dashboard';
 import AuthModal from '@/components/AuthModal/AuthModal';
 import AudioPlayer from '@/components/AudioPlayer/AudioPlayer';
@@ -17,11 +19,15 @@ function AppRoutes() {
 
   return (
     <div className="App">
+      {/* Общая шапка навигации поверх всех страниц */}
+      <Navbar onOpenAuth={() => setIsAuthModalOpen(true)} />
+
       <Routes>
         <Route
           path="/"
           element={<LandingPage onOpenAuth={() => setIsAuthModalOpen(true)} />}
         />
+        <Route path="/feed" element={<FeedPage />} />
         <Route
           path="/dashboard"
           element={
@@ -54,3 +60,4 @@ export default function App() {
     </AuthProvider>
   );
 }
+
