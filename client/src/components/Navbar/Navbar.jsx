@@ -46,12 +46,14 @@ export default function Navbar({ onOpenAuth }) {
         <div className={styles.right}>
           {isAuthenticated ? (
             <>
-              <span className={styles.userBadge}>👤 {user?.username}</span>
+              <NavLink to={`/artist/${user?.id}`} className={styles.userBadge}>
+                👤 {user?.username}
+              </NavLink>
               <button className={styles.logoutBtn} onClick={handleLogout}>
                 Выйти
               </button>
             </>
-          ) : (
+          ) :  (
             <button className={styles.loginBtn} onClick={onOpenAuth}>
               Войти
             </button>

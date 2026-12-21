@@ -25,9 +25,26 @@
   color: var(--text-light);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.bannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.avatarImg {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary-color);
+  flex-shrink: 0;
 }
 
 .avatarPlaceholder {
@@ -48,8 +65,14 @@
 .artistName {
   font-size: 32px;
   font-weight: 800;
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
   letter-spacing: -0.5px;
+}
+
+.artistCity {
+  font-size: 13px;
+  color: #ff9966;
+  margin-bottom: 8px;
 }
 
 .artistBio {
@@ -57,6 +80,7 @@
   font-size: 14px;
   margin-bottom: 14px;
   max-width: 600px;
+  white-space: pre-line;
 }
 
 .stats {
@@ -69,6 +93,135 @@
 .statValue {
   color: var(--text-light);
   font-weight: 700;
+}
+
+.editToggleBtn {
+  padding: 10px 18px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.editToggleBtn:hover {
+  background-color: var(--primary-color);
+}
+
+/* Панель редактирования профиля */
+.editPanel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.editTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--text-main);
+}
+
+.avatarControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.avatarLabel {
+  padding: 8px 16px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.avatarLabel:hover {
+  border-color: var(--primary-color);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.removeAvatarBtn {
+  padding: 8px 14px;
+  background-color: #ffebee;
+  color: var(--color-error);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.input,
+.textarea {
+  padding: 10px 14px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.saveBtn {
+  align-self: flex-start;
+  padding: 10px 24px;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* Список треков артиста */
@@ -157,4 +310,10 @@
 .error {
   color: var(--color-error);
   margin-bottom: 16px;
+}
+
+.successMsg {
+  color: var(--color-success);
+  font-size: 14px;
+  margin-bottom: 12px;
 }
