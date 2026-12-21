@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { tracksApi } from '@/api/tracks';
 import { useAuth } from '@/context/AuthContext';
 import { usePlayer } from '@/context/PlayerContext';
+import { Link } from 'react-router-dom';
 import styles from './FeedPage.module.css';
 
 export default function FeedPage() {
@@ -86,8 +87,11 @@ export default function FeedPage() {
                   <div>
                     <div className={styles.trackTitle}>{track.title}</div>
                     <div className={styles.trackMeta}>
-                      🎤 {track.artist} •{' '}
-                      {new Date(track.createdAt).toLocaleDateString('ru-RU')}
+                      🎤{' '}
+                      <Link to={`/artist/${track.ownerId}`} className={styles.artistLink}>
+                        {track.artist}
+                      </Link>{' '}
+                      • {new Date(track.createdAt).toLocaleDateString('ru-RU')}
                     </div>
                   </div>
                 </div>

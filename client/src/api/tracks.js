@@ -9,6 +9,10 @@ export const tracksApi = {
     return apiRequest('/api/tracks/my');
   },
 
+  getByUserId(userId) {
+    return apiRequest(`/api/tracks/user/${userId}`);
+  },
+
   uploadTrack(title, file) {
     const formData = new FormData();
     formData.append('title', title);

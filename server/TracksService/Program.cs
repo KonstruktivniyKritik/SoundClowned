@@ -130,5 +130,10 @@ tracksGroup.MapDelete("/{id}", async (
     return Results.NoContent();
 }).RequireAuthorization();
 
+tracksGroup.MapGet("/user/{userId}", async (string userId, TrackRepository repo) =>
+{
+    var tracks = await repo.GetByOwnerIdAsync(userId);
+    return Results.Ok(tracks);
+});
 
 app.Run();

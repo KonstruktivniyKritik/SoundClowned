@@ -8,6 +8,8 @@ import FeedPage from '@/pages/Feed/FeedPage';
 import Dashboard from '@/pages/Dashboard/Dashboard';
 import AuthModal from '@/components/AuthModal/AuthModal';
 import AudioPlayer from '@/components/AudioPlayer/AudioPlayer';
+import ArtistPage from '@/pages/Artist/ArtistPage';
+
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -37,6 +39,7 @@ function AppRoutes() {
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/artist/:userId" element={<ArtistPage />} />
       </Routes>
 
       <AuthModal
