@@ -16,37 +16,15 @@ export default function Navbar({ onOpenAuth }) {
     <nav className={styles.navbar}>
       <div className={styles.inner}>
         <div className={styles.left}>
-          <NavLink to="/" className={styles.brand}>
+          <NavLink to="/feed" className={styles.brand}>
             SOUNDCLOWNED
           </NavLink>
-
-          <div className={styles.links}>
-            <NavLink
-              to="/feed"
-              className={({ isActive }) =>
-                `${styles.link} ${isActive ? styles.linkActive : ''}`
-              }
-            >
-              🔥 Лента треков
-            </NavLink>
-
-            {isAuthenticated && (
-              <NavLink
-                to="/dashboard"
-                className={({ isActive }) =>
-                  `${styles.link} ${isActive ? styles.linkActive : ''}`
-                }
-              >
-                🎧 Мои треки
-              </NavLink>
-            )}
-          </div>
         </div>
 
         <div className={styles.right}>
           {isAuthenticated ? (
             <>
-              <NavLink to={`/artist/${user?.id}`} className={styles.userBadge}>
+              <NavLink to={`/dashboard`} className={styles.userBadge}>
                 👤 {user?.username}
               </NavLink>
               <button className={styles.logoutBtn} onClick={handleLogout}>

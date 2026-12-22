@@ -9,12 +9,6 @@ function LandingPage({ onOpenAuth }) {
 
   return (
     <div className={styles.landingContainer}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <h1 className={styles.logo}>SOUNDCLOWNED</h1>
-        </div>
-      </header>
-
       <main className={styles.heroSection}>
         <h2 className={styles.tagline}>
           Откройте для себя больше музыки. Слушайте, <br />
